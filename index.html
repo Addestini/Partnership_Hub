@@ -195,7 +195,7 @@ summary{cursor:pointer}
 
 <div>
 <label for="phone" style="display: block; margin-bottom: 8px; font-size: 20px; font-weight: 700">5. Contact number</label>
-<input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="10-digit mobile number" data-on-input="setPhone" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 8px 14px; border: 2px solid #3B0A1E; border-radius: 8px; background: #FFFFFF; color: #3B0A1E; font: inherit">
+<input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" data-on-input="setPhone" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 8px 14px; border: 2px solid #3B0A1E; border-radius: 8px; background: #FFFFFF; color: #3B0A1E; font: inherit">
 </div>
 <div data-if="small" hidden><p role="status" style="margin: 0; padding: 14px 16px; border-radius: 8px; background: #FFE7A3; font-weight: 600">We currently partner with channels that have 1 lakh subscribers or more. Please come back when you reach it.</p></div>
 <div data-if="error" hidden><p role="alert" style="margin: 0; color: #B3123A; font-weight: 700"><span data-text="error"></span></p></div>
@@ -381,7 +381,7 @@ class Component extends DCLogic {
       copies: [0, 1, 2, 3].map((i) => ({ hidden: i > 0 ? 'true' : 'false' })),
       channel: s.channel,
       phone: s.phone,
-      setPhone: (e) => this.setState({ phone: e.target.value }),
+      setPhone: (e) => { let v = e.target.value.replace(/\D/g, ''); if (v.length > 10) v = v.replace(/^(91|0)/, ''); v = v.slice(0, 10); if (e.target.value !== v) e.target.value = v; this.setState({ phone: v }); },
       setChannel: (e) => this.setState({ channel: e.target.value }),
       questions: defs.map(([id, label, opts]) => ({ id, label,
         options: opts.map((t) => ({ text: t, on: s[id] === t, pick: () => this.setState({ [id]: t }) })) })),
