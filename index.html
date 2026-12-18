@@ -48,6 +48,18 @@ label.opt:has(input:checked){background:#3B0A1E!important;color:#fff!important}
 a.wa:hover,button.wa:hover{background:#075C33!important;color:#fff!important}
 summary{cursor:pointer}
 [hidden]{display:none!important}</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1487286383380443');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1487286383380443&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <div id="home">
@@ -337,8 +349,11 @@ class Component extends DCLogic {
   save(phone) {
     const url = String(this.props.sheetUrl ?? '').trim(), s = this.state;
     const body = JSON.stringify({ channel: s.channel.trim(), subscribers: s.subs, monetization: s.money, type: s.type, phone });
-    if (!url || body === this.saved) return;
+    if (body === this.saved) return;
     this.saved = body;
+    // Meta Pixel: one Lead for each complete, qualifying form sent
+    if (window.fbq) window.fbq('track', 'Lead', { content_name: 'Channel partnership form' });
+    if (!url) return;
     fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body })
       .catch(() => { this.saved = null; });
   }
